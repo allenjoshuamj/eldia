@@ -9,6 +9,7 @@ import { SignUpPage } from '@/features/auth/SignUpPage';
 import { LandingPage } from '@/features/library/LandingPage';
 import { LibraryPage } from '@/features/library/LibraryPage';
 import { ArchivePage } from '@/features/notes/ArchivePage';
+import { ScriptoriumPage } from '@/features/notes/ScriptoriumPage';
 import { ObservatoryPage } from '@/features/observatory/ObservatoryPage';
 
 export function App() {
@@ -36,6 +37,22 @@ export function App() {
                 element={
                   <ProtectedRoute requireProfile>
                     <ArchivePage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/archive/new"
+                element={
+                  <ProtectedRoute requireProfile>
+                    <ScriptoriumPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/archive/:noteId"
+                element={
+                  <ProtectedRoute requireProfile>
+                    <ScriptoriumPage />
                   </ProtectedRoute>
                 }
               />

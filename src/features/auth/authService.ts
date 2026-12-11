@@ -57,9 +57,15 @@ export async function signUpWithEmail(email: string, password: string) {
     return { error: 'Supabase is not configured. Add credentials to .env.local.' };
   }
 
+  const emailRedirectTo =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/profile/setup`
+      : undefined;
+
   const { data, error } = await supabase.auth.signUp({
     email: email.trim(),
     password,
+    options: emailRedirectTo ? { emailRedirectTo } : undefined,
   });
 
   if (error) {
